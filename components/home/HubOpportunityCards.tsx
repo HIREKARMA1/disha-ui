@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Image, { StaticImageData } from 'next/image'
 import { Briefcase, Calendar, ChevronLeft, ChevronRight, ArrowRight, MapPin, Trophy } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -349,7 +349,7 @@ type FeaturedItem = {
   title: string
   cta: string
   href: string
-  image: string
+  image: StaticImageData | string
   gradient: string
   auth?: boolean
   openInNewTab?: boolean
@@ -365,7 +365,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     cta: 'Explore',
     href: '/events',
     image:
-      'https://disha-ui.s3.ap-south-1.amazonaws.com/new-disha/file_0000000012848230ba9aaa54851995a4.png',
+      'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/new-disha/file_0000000012848230ba9aaa54851995a4.png',
     gradient: 'from-sky-900/55 via-sky-900/25 to-transparent',
     hideOverlayText: true,
     openInNewTab: true,
@@ -377,7 +377,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     cta: 'Explore',
     href: '/jobs',
     image:
-      'https://disha-ui.s3.ap-south-1.amazonaws.com/new-disha/file_0000000078e0820884775abb847b699d.png',
+      'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/new-disha/file_0000000078e0820884775abb847b699d.png',
     gradient: 'from-emerald-950/55 via-emerald-900/25 to-transparent',
     hideOverlayText: true,
     openInNewTab: true,
@@ -390,7 +390,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     href: '/dashboard/student/practice',
     auth: true,
     image:
-      'https://disha-ui.s3.ap-south-1.amazonaws.com/new-disha/file_00000000120c8211a99feb92363d34f4.png',
+      'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/new-disha/file_00000000120c8211a99feb92363d34f4.png',
     gradient: 'from-indigo-950/55 via-indigo-900/25 to-transparent',
     hideOverlayText: true,
   },
@@ -401,7 +401,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     cta: 'Explore',
     href: '/events#create-event-request',
     image:
-      'https://disha-ui.s3.ap-south-1.amazonaws.com/new-disha/file_0000000014108211af239daf7d267032.png',
+      'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/new-disha/file_0000000014108211af239daf7d267032.png',
     gradient: 'from-amber-950/55 via-amber-900/25 to-transparent',
     hideOverlayText: true,
   },
@@ -413,7 +413,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     href: '/dashboard/student/resume-builder',
     auth: true,
     image:
-      'https://disha-ui.s3.ap-south-1.amazonaws.com/new-disha/file_0000000086b082118b444bd301b765de.png',
+      'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/new-disha/file_0000000086b082118b444bd301b765de.png',
     gradient: 'from-rose-950/55 via-rose-900/25 to-transparent',
     hideOverlayText: true,
   },
