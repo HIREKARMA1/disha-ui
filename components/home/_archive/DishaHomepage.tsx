@@ -87,7 +87,7 @@ const PERSONAS = {
     highlight: "students",
     accent: ACCENT.sky,
     loginType: "student",
-    heroImage: "https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/disha_hero_img.jpg",
+    heroImage: "https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/disha_hero_img.jpg",
     heroAlt: "Student exploring campus opportunities",
   },
   university: {
@@ -1500,8 +1500,8 @@ function FAQ() {
 /* ================================================================== */
 /*  Partner logo marquee — real recruiter & college logos               */
 /* ================================================================== */
-const COMPANY_LOGO_BASE = "https://hirekarma.s3.us-east-1.amazonaws.com/hirekarma_ui/company_logo/";
-const COLLEGE_LOGO_BASE = "https://hirekarma.s3.us-east-1.amazonaws.com/hirekarma_ui/college_logo/";
+const COMPANY_LOGO_BASE = "https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/hirekarma_ui/company_logo/";
+const COLLEGE_LOGO_BASE = "https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/hirekarma_ui/college_logo/";
 
 const COMPANY_LOGOS = [
   "acuity_1_-removebg-preview.png", "Actowiz_Solutions_1_-removebg-preview.png", "adhoc_software_1_-removebg-preview.png",
