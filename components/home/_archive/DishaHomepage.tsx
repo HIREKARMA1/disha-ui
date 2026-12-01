@@ -100,7 +100,7 @@ const PERSONAS = {
     highlight: "universities",
     accent: ACCENT.orange,
     loginType: "university",
-    heroImage: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Univer.jpeg",
+    heroImage: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Univer.jpeg",
     heroAlt: "University graduates celebrating campus placement success",
   },
   corporate: {
@@ -113,7 +113,7 @@ const PERSONAS = {
     highlight: "companies",
     accent: ACCENT.green,
     loginType: "corporate",
-    heroImage: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Corporate.jpeg",
+    heroImage: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Corporate.jpeg",
     heroAlt: "Corporate team hiring campus talent",
   },
 };
@@ -694,7 +694,7 @@ function Features() {
     },
   ];
   const [expanded, setExpanded] = useState(null);
-  const FEATURES_IMG = "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/DIscuss.jpeg";
+  const FEATURES_IMG = "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/DIscuss.jpeg";
   return (
     <section id="features" className="py-16 md:py-24 transition-colors duration-300 scroll-mt-16" style={{ backgroundColor: t.surface }}>
       <div className="max-w-6xl mx-auto px-5 md:px-8">
@@ -801,28 +801,28 @@ function HowItWorks() {
       title: "Corporates post campus roles on Disha",
       desc: "Create jobs with eligibility, skills, and timelines—shared with partner universities in one flow.",
       color: ACCENT.orange,
-      image: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_1.png",
+      image: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_1.png",
     },
     {
       icon: Presentation,
       title: "Universities run drives from one dashboard",
       desc: "Coordinate campus drives, approve eligible students, and track participation without spreadsheets.",
       color: ACCENT.sky,
-      image: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_2.png",
+      image: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_2.png",
     },
     {
       icon: School,
       title: "Students discover, match, and apply",
       desc: "Browse open roles, check eligibility, use Career Align insights, and apply in minutes.",
       color: ACCENT.yellow,
-      image: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_3.png",
+      image: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_3.png",
     },
     {
       icon: Megaphone,
       title: "Recruiters shortlist and hire on Disha",
       desc: "Review applications and video profiles, shortlist faster, and close offers with clear status tracking.",
       color: ACCENT.green,
-      image: "https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_4.png",
+      image: "https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Work_Logo/work_4.png",
     },
   ];
   const [active, setActive] = useState(0);

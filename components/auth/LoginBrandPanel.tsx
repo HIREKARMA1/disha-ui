@@ -19,14 +19,14 @@ const LOGIN_HERO_SLIDES = [
     id: 'corporate',
     label: 'Corporates',
     caption: 'Post roles & hire campus talent faster',
-    src: 'https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Corporate.jpeg',
+    src: 'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Corporate.jpeg',
     alt: 'Corporate team hiring campus talent',
   },
   {
     id: 'university',
     label: 'Universities',
     caption: 'Run placements with clarity',
-    src: 'https://disha-ui.s3.ap-south-1.amazonaws.com/Homepage_UI/Univer.jpeg',
+    src: 'https://disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com/Homepage_UI/Univer.jpeg',
     alt: 'University graduates celebrating campus placement success',
   },
 ] as const
