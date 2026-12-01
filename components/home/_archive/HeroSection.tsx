@@ -15,7 +15,7 @@ import {
 import Link from 'next/link'
 
 const HERO_IMAGE_URL =
-  'https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/disha_hero_img.jpg'
+  'https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/disha_hero_img.jpg'
 
 const ACCENT = {
   sky: '#00a2e5',

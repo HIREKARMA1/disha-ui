@@ -138,7 +138,7 @@ const FeaturesSection = () => {
                   {/* Person Image */}
                   <div className="absolute inset-0 flex items-end justify-center">
                       <img 
-                          src="https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/future_section_img.png" 
+                          src="https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/future_section_img.png" 
                           alt="Features illustration" 
                           className="w-full h-full object-cover object-center"
                       />
