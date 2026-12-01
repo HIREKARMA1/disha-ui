@@ -88,6 +88,11 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "disha-ui-hk-migrated.s3.ap-south-1.amazonaws.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com",
         pathname: "/**",
       },
