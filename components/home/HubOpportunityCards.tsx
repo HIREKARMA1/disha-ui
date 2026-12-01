@@ -349,7 +349,7 @@ type FeaturedItem = {
   title: string
   cta: string
   href: string
-  image: StaticImageData
+  image: StaticImageData | string
   gradient: string
   auth?: boolean
   openInNewTab?: boolean
