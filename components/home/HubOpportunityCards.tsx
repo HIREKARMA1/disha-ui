@@ -279,7 +279,7 @@ export function HubPromoStrip() {
     >
       <div className="relative aspect-[4.5/1] w-full min-h-[88px] sm:min-h-[100px]">
         <Image
-          src="https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/disha_hero_img.jpg"
+          src="https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/disha_hero_img.jpg"
           alt=""
           fill
           className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"

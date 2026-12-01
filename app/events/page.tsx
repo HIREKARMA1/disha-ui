@@ -34,7 +34,7 @@ const DISHA_SIDEBAR_AD: Advertisement = {
   title: 'Disha',
   description:
     "Disha is HireKarma's campus placement and college engagement platform — connecting students, universities, and recruiters in one hiring flow with jobs, events, and drive management.",
-  image_url: 'https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/disha_hero_img.jpg',
+  image_url: 'https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/disha_hero_img.jpg',
   redirect_url: '/',
   button_text: 'Learn More',
   display_order: 0,

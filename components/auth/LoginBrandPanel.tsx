@@ -12,7 +12,7 @@ const LOGIN_HERO_SLIDES = [
     id: 'student',
     label: 'Students',
     caption: 'Discover jobs, practice & campus careers',
-    src: 'https://hirekarma.s3.us-east-1.amazonaws.com/disha-ui/disha_hero_img.jpg',
+    src: 'https://hirekarma-hk-migrated.s3.ap-south-1.amazonaws.com/disha-ui/disha_hero_img.jpg',
     alt: 'Student exploring campus opportunities',
   },
   {
