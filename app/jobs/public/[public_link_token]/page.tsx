@@ -102,6 +102,9 @@ interface Job {
     can_apply: boolean
     created_at?: string
     education_level?: string | string[]
+    education_degree?: string | string[]
+    education_branch?: string | string[]
+    passout_batches?: string | string[]
     assigned_university_ids?: string[]  // List of university IDs this job is assigned to
     is_public?: boolean
     public_access_level?: 'premium' | 'all'
@@ -585,6 +588,9 @@ export default function PublicJobPage() {
     // Check eligibility once
     const eligibility = canStudentApply()
     const isEligibleToApply = eligibility.canApply
+    const educationDegrees = parseEducationField(job.education_degree)
+    const educationBranches = parseEducationField(job.education_branch)
+    const passoutBatches = parseEducationField(job.passout_batches)
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
@@ -687,6 +693,56 @@ export default function PublicJobPage() {
                                             </div>
                                         </div>
                                     </div>
+
+                                    {(educationDegrees.length > 0 || educationBranches.length > 0 || passoutBatches.length > 0) && (
+                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                                            {educationDegrees.length > 0 && (
+                                                <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-100 dark:border-green-800/40">
+                                                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium mb-2">Education Degree</p>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {educationDegrees.map((degree, index) => (
+                                                            <span
+                                                                key={`${degree}-${index}`}
+                                                                className="px-3 py-1 bg-white dark:bg-gray-800 text-green-800 dark:text-green-300 rounded-lg text-sm font-semibold border border-green-200 dark:border-green-700"
+                                                            >
+                                                                {degree}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {educationBranches.length > 0 && (
+                                                <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-100 dark:border-purple-800/40">
+                                                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium mb-2">Education Branch</p>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {educationBranches.map((branch, index) => (
+                                                            <span
+                                                                key={`${branch}-${index}`}
+                                                                className="px-3 py-1 bg-white dark:bg-gray-800 text-purple-800 dark:text-purple-300 rounded-lg text-sm font-semibold border border-purple-200 dark:border-purple-700"
+                                                            >
+                                                                {branch}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {passoutBatches.length > 0 && (
+                                                <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800/40">
+                                                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium mb-2">Passout Batch</p>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {passoutBatches.map((batch, index) => (
+                                                            <span
+                                                                key={`${batch}-${index}`}
+                                                                className="px-3 py-1 bg-white dark:bg-gray-800 text-amber-800 dark:text-amber-300 rounded-lg text-sm font-semibold border border-amber-200 dark:border-amber-700"
+                                                            >
+                                                                {formatPassoutBatchLabel(batch)}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 
@@ -948,16 +1004,54 @@ export default function PublicJobPage() {
                                         </div>
                                     )}
 
-                                    {parseEducationField(job.passout_batches).length > 0 && (
+                                    {educationDegrees.length > 0 && (
                                         <div>
                                             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                                                 <div className="w-1 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
-                                                Targeted Passout Batches
+                                                Education Degree
                                             </h3>
                                             <div className="flex flex-wrap gap-2">
-                                                {parseEducationField(job.passout_batches).map((batch) => (
+                                                {educationDegrees.map((degree, index) => (
                                                     <span
-                                                        key={batch}
+                                                        key={`${degree}-${index}`}
+                                                        className="px-3 py-2 bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300 rounded-lg font-medium border border-green-200 dark:border-green-700"
+                                                    >
+                                                        {degree}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {educationBranches.length > 0 && (
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                                <div className="w-1 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
+                                                Education Branch
+                                            </h3>
+                                            <div className="flex flex-wrap gap-2">
+                                                {educationBranches.map((branch, index) => (
+                                                    <span
+                                                        key={`${branch}-${index}`}
+                                                        className="px-3 py-2 bg-purple-50 dark:bg-purple-900/20 text-purple-800 dark:text-purple-300 rounded-lg font-medium border border-purple-200 dark:border-purple-700"
+                                                    >
+                                                        {branch}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {passoutBatches.length > 0 && (
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                                <div className="w-1 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
+                                                Passout Batch
+                                            </h3>
+                                            <div className="flex flex-wrap gap-2">
+                                                {passoutBatches.map((batch, index) => (
+                                                    <span
+                                                        key={`${batch}-${index}`}
                                                         className="px-3 py-2 bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 rounded-lg font-medium border border-amber-200 dark:border-amber-700"
                                                     >
                                                         {formatPassoutBatchLabel(batch)}
