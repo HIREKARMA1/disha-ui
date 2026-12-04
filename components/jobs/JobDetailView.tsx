@@ -513,6 +513,9 @@ export function JobDetailView({ companySlug, jobSlug, fallbackJobId }: JobDetail
 
   const locationLabel = Array.isArray(job.location) ? job.location.join(', ') : job.location || 'TBA'
   const skills = Array.isArray(job.skills_required) ? job.skills_required : []
+  const educationDegrees = parseEducationField(job.education_degree)
+  const educationBranches = parseEducationField(job.education_branch)
+  const passoutBatches = parseEducationField(job.passout_batches)
 
   return (
     <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-[#F5F7FB] dark:bg-[#0a0c14]">
@@ -652,6 +655,64 @@ export function JobDetailView({ companySlug, jobSlug, fallbackJobId }: JobDetail
 
         <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-6">
+            {(educationDegrees.length > 0 || educationBranches.length > 0 || passoutBatches.length > 0) && (
+              <Section title="Education">
+                <div className="space-y-4">
+                  {educationDegrees.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-sm font-medium text-gray-500 dark:text-gray-400">
+                        Education Degree
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {educationDegrees.map((degree, index) => (
+                          <span
+                            key={`${degree}-${index}`}
+                            className="rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                          >
+                            {degree}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {educationBranches.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-sm font-medium text-gray-500 dark:text-gray-400">
+                        Education Branch
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {educationBranches.map((branch, index) => (
+                          <span
+                            key={`${branch}-${index}`}
+                            className="rounded-full bg-purple-50 px-3 py-1 text-sm font-medium text-purple-800 dark:bg-purple-900/30 dark:text-purple-300"
+                          >
+                            {branch}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {passoutBatches.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-sm font-medium text-gray-500 dark:text-gray-400">
+                        Passout Batch
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {passoutBatches.map((batch, index) => (
+                          <span
+                            key={`${batch}-${index}`}
+                            className="rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
+                          >
+                            {formatPassoutBatchLabel(batch)}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </Section>
+            )}
+
             {skills.length > 0 && (
               <Section title="Skills">
                 <div className="flex flex-wrap gap-2">
@@ -680,21 +741,6 @@ export function JobDetailView({ companySlug, jobSlug, fallbackJobId }: JobDetail
             {job.requirements && (
               <Section title="Requirements">
                 <Prose text={job.requirements} />
-              </Section>
-            )}
-
-            {parseEducationField(job.passout_batches).length > 0 && (
-              <Section title="Targeted Passout Batches">
-                <div className="flex flex-wrap gap-2">
-                  {parseEducationField(job.passout_batches).map((batch) => (
-                    <span
-                      key={batch}
-                      className="rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
-                    >
-                      {formatPassoutBatchLabel(batch)}
-                    </span>
-                  ))}
-                </div>
               </Section>
             )}
 
