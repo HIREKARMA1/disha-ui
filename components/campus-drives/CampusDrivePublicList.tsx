@@ -302,7 +302,7 @@ export function CampusDrivePublicList() {
   const [loading, setLoading] = useState(true)
   const [tab, setTab] = useState<DriveTab>('all')
   const [mode, setMode] = useState('')
-  const [sort, setSort] = useState<DriveSort>('soonest')
+  const [sort, setSort] = useState<DriveSort>('latest')
   const [openMenu, setOpenMenu] = useState<'mode' | 'date' | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
 
@@ -362,7 +362,7 @@ export function CampusDrivePublicList() {
   const showOpen = tab === 'all' || tab === 'open'
   const showUpcoming = tab === 'all' || tab === 'upcoming'
   const showClosed = tab === 'all' || tab === 'closed'
-  const filtersActive = mode !== '' || sort !== 'soonest'
+  const filtersActive = mode !== '' || sort !== 'latest'
   const visibleCount =
     (showOpen ? grouped.open.length : 0) +
     (showUpcoming ? grouped.upcoming.length : 0) +

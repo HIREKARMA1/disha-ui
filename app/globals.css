@@ -168,6 +168,16 @@ body.hide-sidebar .main-navbar {
     max-width: 100% !important;
     min-width: 100% !important;
   }
+
+  /* Admin job cards: 3 columns on a wide screen, fewer as zoom shrinks the area. */
+  .admin-job-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(18rem, calc((100% - 2rem) / 3))), 1fr)
+    );
+  }
   
   /* Prevent dropdowns from affecting layout */
   [data-radix-select-content] {
