@@ -461,7 +461,7 @@ export default function AdminJobsPage() {
 
                 {/* Jobs Grid */}
                 {loading ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="admin-job-grid">
                         {[...Array(6)].map((_, index) => (
                             <div key={index} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 animate-pulse">
                                 <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
@@ -473,7 +473,7 @@ export default function AdminJobsPage() {
                     </div>
                 ) : filteredJobs.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="admin-job-grid">
                             {paginatedJobs.map((job, index) => (
                                 <AdminJobCard
                                     key={job.id}
