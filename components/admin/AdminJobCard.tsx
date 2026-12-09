@@ -204,43 +204,43 @@ export function AdminJobCard({ job, onViewDescription, onEdit, onDelete, onStatu
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className={`${cardColors.bg} rounded-xl border ${cardColors.border} ${cardColors.hover} transition-all duration-200 hover:shadow-md group flex flex-col h-full`}
+            className={`${cardColors.bg} min-w-0 w-full rounded-xl border ${cardColors.border} ${cardColors.hover} transition-all duration-200 hover:shadow-md group flex flex-col h-full`}
         >
             {/* Header */}
             <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
-                <div className="flex items-start justify-between mb-3">
-                    <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
+                <div className="mb-3 flex min-w-0 items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                        <h3 className="break-words text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
                             {typeof job.title === 'string' ? job.title : String(job.title || '')}
                         </h3>
                         {job.corporate_name && (
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 flex items-center gap-2">
-                                <Building className="w-4 h-4" />
-                                {typeof job.corporate_name === 'string' ? job.corporate_name : String(job.corporate_name || '')}
+                            <p className="mt-1 flex min-w-0 items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                                <Building className="mt-0.5 h-4 w-4 shrink-0" />
+                                <span className="min-w-0 break-words">{typeof job.corporate_name === 'string' ? job.corporate_name : String(job.corporate_name || '')}</span>
                             </p>
                         )}
                     </div>
-                    <div className="flex flex-col items-end gap-2">
-                        <div className="flex items-center gap-2">
+                    <div className="flex max-w-[46%] shrink-0 flex-col items-end gap-2">
+                        <div className="flex flex-wrap justify-end gap-1.5">
                             <span className={cn(
-                                "px-2 py-1 text-xs font-medium rounded-full",
+                                "whitespace-nowrap px-2 py-1 text-xs font-medium rounded-full",
                                 getJobTypeColor(typeof job.job_type === 'string' ? job.job_type : String(job.job_type || ''))
                             )}>
                                 {getJobTypeLabel(typeof job.job_type === 'string' ? job.job_type : String(job.job_type || ''))}
                             </span>
                             <span className={cn(
-                                "px-2 py-1 text-xs font-medium rounded-full",
+                                "whitespace-nowrap px-2 py-1 text-xs font-medium rounded-full",
                                 getStatusColor(typeof job.status === 'string' ? job.status : String(job.status || ''))
                             )}>
                                 {getStatusLabel(typeof job.status === 'string' ? job.status : String(job.status || ''))}
                             </span>
                             {job.is_campus_drive && (
-                                <span className="px-2 py-1 text-xs font-medium rounded-full bg-purple-50 text-purple-800 dark:bg-purple-900/20 dark:text-purple-400">
+                                <span className="whitespace-nowrap px-2 py-1 text-xs font-medium rounded-full bg-purple-50 text-purple-800 dark:bg-purple-900/20 dark:text-purple-400">
                                     Campus Drive
                                 </span>
                             )}
                             {hiringModeLabel(job.hiring_mode) && (
-                                <span className="px-2 py-1 text-xs font-medium rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-900/20 dark:text-indigo-400">
+                                <span className="whitespace-nowrap px-2 py-1 text-xs font-medium rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-900/20 dark:text-indigo-400">
                                     {hiringModeLabel(job.hiring_mode)}
                                 </span>
                             )}
@@ -422,9 +422,9 @@ export function AdminJobCard({ job, onViewDescription, onEdit, onDelete, onStatu
 
                 {/* Job Meta */}
                 <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <MapPin className="w-4 h-4" />
-                        <span className="truncate">{Array.isArray(job.location) ? job.location.join(', ') : (job.location || '')}</span>
+                    <div className="flex min-w-0 items-center gap-2 text-gray-600 dark:text-gray-400">
+                        <MapPin className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate">{Array.isArray(job.location) ? job.location.join(', ') : (job.location || '')}</span>
                         {(() => {
                             // Determine work mode display
                             if (job.mode_of_work) {
@@ -466,19 +466,19 @@ export function AdminJobCard({ job, onViewDescription, onEdit, onDelete, onStatu
                         })()}
                     </div>
 
-                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <Banknote className="w-4 h-4" />
-                        <span className="truncate">{formatSalaryRange(job.salary_min, job.salary_max)}</span>
+                    <div className="flex min-w-0 items-center gap-2 text-gray-600 dark:text-gray-400">
+                        <Banknote className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate">{formatSalaryRange(job.salary_min, job.salary_max)}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <Briefcase className="w-4 h-4" />
-                        <span className="truncate">{formatExperience(job.experience_min, job.experience_max)}</span>
+                    <div className="flex min-w-0 items-center gap-2 text-gray-600 dark:text-gray-400">
+                        <Briefcase className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate">{formatExperience(job.experience_min, job.experience_max)}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <Users className="w-4 h-4" />
-                        <span className="truncate">{Number(job.current_applications || 0)}</span>
+                    <div className="flex min-w-0 items-center gap-2 text-gray-600 dark:text-gray-400">
+                        <Users className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate">{Number(job.current_applications || 0)}</span>
                     </div>
                 </div>
 
