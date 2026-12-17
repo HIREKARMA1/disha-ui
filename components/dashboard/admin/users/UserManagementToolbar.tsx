@@ -1,6 +1,6 @@
 "use client"
 
-import { Download, Filter, Search } from 'lucide-react'
+import { Download, Filter, Search, Users } from 'lucide-react'
 import { motion } from 'framer-motion'
 import {
     USER_STATUS_FILTER_OPTIONS,
@@ -20,6 +20,7 @@ interface UserManagementToolbarProps {
     onCreatedBeforeChange: (value: string) => void
     onExport: () => void
     isExporting?: boolean
+    onViewExecutives?: () => void
 }
 
 export function UserManagementToolbar({
@@ -35,6 +36,7 @@ export function UserManagementToolbar({
     onCreatedBeforeChange,
     onExport,
     isExporting = false,
+    onViewExecutives,
 }: UserManagementToolbarProps) {
     return (
         <div className="space-y-4">
@@ -49,6 +51,17 @@ export function UserManagementToolbar({
                     <Download className="w-5 h-5" />
                     <span>{isExporting ? 'Exporting...' : 'Export to Spreadsheet'}</span>
                 </motion.button>
+                {onViewExecutives && (
+                    <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={onViewExecutives}
+                        className="flex items-center justify-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium shadow-sm"
+                    >
+                        <Users className="w-5 h-5" />
+                        <span>View Executives</span>
+                    </motion.button>
+                )}
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">

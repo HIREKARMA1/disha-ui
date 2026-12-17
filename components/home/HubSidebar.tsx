@@ -118,7 +118,7 @@ function NavGroup({
 
           if (intercept) {
             return (
-              <li key={item.href}>
+              <li key={`${item.label}-${item.href}`}>
                 <button
                   type="button"
                   title={collapsed ? item.label : undefined}
@@ -136,7 +136,7 @@ function NavGroup({
           }
 
           return (
-            <li key={item.href}>
+            <li key={`${item.label}-${item.href}`}>
               <Link
                 href={item.href}
                 onClick={onNavigate}
