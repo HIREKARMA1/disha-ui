@@ -78,11 +78,13 @@ export const config = {
  * Validate required environment variables
  */
 export function validateEnvironment() {
-  const requiredVars = [
-    'NEXT_PUBLIC_API_BASE_URL',
-  ];
+  // NOTE: Next.js only inlines NEXT_PUBLIC_* vars for literal `process.env.NAME`
+  // references, so dynamic lookups (process.env[name]) are always undefined in the browser.
+  const requiredVars: Record<string, string | undefined> = {
+    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  };
 
-  const missingVars = requiredVars.filter(varName => !process.env[varName]);
+  const missingVars = Object.keys(requiredVars).filter(name => !requiredVars[name]);
 
   if (missingVars.length > 0) {
     console.warn('Missing environment variables:', missingVars);
